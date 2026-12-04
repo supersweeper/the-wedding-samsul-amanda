@@ -157,28 +157,24 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:no-preference){section .card,section .story{animation:expeditionRise .8s both;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes expeditionRise{from{opacity:.25;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}}
 
 
-/* CINEMATIC EXPEDITION MOTION — cover + all invitation sections */
-@keyframes expeditionFadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-@keyframes expeditionFade{from{opacity:0}to{opacity:1}}
-@keyframes expeditionGlow{0%,100%{text-shadow:0 0 8px rgba(220,174,95,.12)}50%{text-shadow:0 0 22px rgba(220,174,95,.42)}}
-@keyframes expeditionDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.gate .eyebrow{animation:expeditionFadeUp .9s .12s both}
-.gate h1{animation:expeditionFadeUp 1.15s .28s both;animation-name:expeditionFadeUp,expeditionGlow;animation-duration:1.15s,4s;animation-delay:.28s,1.5s;animation-iteration-count:1,infinite}
-.gate .rule{animation:expeditionFade 1s .65s both}
-.gate .to-label,.gate .to-name,.gate .to-sub,.gate #openInviteBtn{animation:expeditionFadeUp .85s .8s both}
-.gate .to-name{animation-delay:.95s}.gate .to-sub{animation-delay:1.1s}.gate #openInviteBtn{animation-delay:1.3s}
-.hero>*{animation:expeditionFadeUp .9s both}
-.hero>*:nth-child(1){animation-delay:.12s}.hero>*:nth-child(2){animation-delay:.25s}.hero>*:nth-child(3){animation-delay:.4s}.hero>*:nth-child(4){animation-delay:.52s}.hero>*:nth-child(5){animation-delay:.65s}.hero>*:nth-child(6){animation-delay:.78s}
-section:not(.hero){opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-section.expedition-visible{opacity:1;transform:translateY(0)}
-section:not(.hero).expedition-visible>*{animation:expeditionFadeUp .8s both}
-section:not(.hero).expedition-visible>*:nth-child(2){animation-delay:.12s}
-section:not(.hero).expedition-visible>*:nth-child(3){animation-delay:.22s}
-section:not(.hero).expedition-visible>*:nth-child(4){animation-delay:.32s}
-section:not(.hero).expedition-visible .card{animation:expeditionFadeUp .85s .18s both}
-section:not(.hero).expedition-visible img{animation:expeditionFade .9s .12s both}
-@media(prefers-reduced-motion:reduce){.gate *, .hero>*,section:not(.hero),section:not(.hero).expedition-visible>*{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
-
+/* Tombol Kirim Gift: samakan tampilannya dengan tombol Lihat Lokasi */
+#toggleGift.btn{
+  -webkit-appearance:none;appearance:none;
+  display:inline-block;
+  background:transparent !important;
+  color:var(--accent) !important;
+  border:1px solid var(--accent) !important;
+  font-family:'Jost',system-ui,sans-serif;
+  font-size:13px; font-weight:400;
+  letter-spacing:.18em; text-transform:uppercase;
+  text-decoration:none; border-radius:2px;
+  padding:12px 30px; margin-top:22px;
+  line-height:normal; cursor:pointer;
+}
+#toggleGift.btn:hover,#toggleGift.btn:focus-visible{
+  background:var(--accent) !important; color:var(--bg) !important;
+  outline:2px solid var(--accent); outline-offset:3px;
+}
 </style>
 </head>
 <body class="locked">
@@ -517,23 +513,5 @@ function copyRek(id,btn){
   updateActive();
 })();
 </script>
-
-<script>
-// Reveal tiap bagian undangan ketika masuk layar, termasuk saat scroll di HP.
-(function(){
-  var sections=document.querySelectorAll('body section:not(.hero)');
-  if(!('IntersectionObserver' in window)){
-    sections.forEach(function(el){el.classList.add('expedition-visible');});
-    return;
-  }
-  var observer=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){entry.target.classList.add('expedition-visible');observer.unobserve(entry.target);}
-    });
-  },{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
-  sections.forEach(function(el){observer.observe(el);});
-})();
-</script>
-
 </body>
 </html>
