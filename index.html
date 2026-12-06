@@ -317,6 +317,12 @@ section .card,section .story{animation:none!important}
 .credit{margin:84px auto -34px;font:400 10px 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,227,189,.55)}
 .credit a{text-decoration:none;display:block;margin-top:6px;color:#e6a34b;letter-spacing:.08em;text-transform:none;font-size:13px}
 .credit a:hover{text-decoration:underline;text-underline-offset:3px}
+.bnav{background:transparent;border-color:rgba(243,227,189,.55);box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bnav a{color:#f3e3bd}
+.bnav a.active,.bnav a:hover{background:rgba(243,227,189,.9);color:#1b231d}
+.bnav{bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:3px 6px;gap:2px;opacity:.7;transition:opacity .25s;border-color:rgba(243,227,189,.4)}.bnav:hover,.bnav:focus-within{opacity:1}
+.bnav a{width:30px;height:30px}.bnav svg{width:15px;height:15px}
+.hero:after{bottom:calc(54px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body class="locked">
